@@ -1,0 +1,48 @@
+{
+  "slug": "push-swap",
+  "buildType": "Release",
+  "emscripten": "4.0.9",
+  "builtAt": "2026-12-07T12:09:36.387Z",
+  "files": [
+    {
+      "name": "index.html",
+      "bytes": 2149,
+      "sha256": "b8893c2bc43ae08a2d08469749d5967f526280ab7322709ad446ca98aa790cbd",
+      "gzip": 993,
+      "brotli": 784
+    },
+    {
+      "name": "host.css",
+      "bytes": 2991,
+      "sha256": "69b5ae8224cc0aa64e32ad2dadebb3678002bb5252232f1eef04f11aa2898c33",
+      "gzip": 1171,
+      "brotli": 951
+    },
+    {
+      "name": "host.js",
+      "bytes": 10953,
+      "sha256": "2b008fcc9d1b6cb597c9ad5fa56892c74bca435d94504a1e23f99f523baaf2fe",
+      "gzip": 3490,
+      "brotli": 2984
+    },
+    {
+      "name": "push-swap.js",
+      "bytes": 176246,
+      "sha256": "33656ab75c01fb6ba27993e8977eb8e36bc1399cf733a0b57bc219003163346a",
+      "gzip": 42264,
+      "brotli": 36616
+    },
+    {
+      "name": "push-swap.wasm",
+      "bytes": 649202,
+      "sha256": "14e748036c98c263da6d2edbf510953b3a5c4c3945835f0cb933cef7766c3eef",
+      "gzip": 192206,
+      "brotli": 150758
+    }
+  ],
+  "initialLoad": {
+    "bytes": 841541,
+    "gzip": 240124,
+    "brotli": 192093
+  }
+}

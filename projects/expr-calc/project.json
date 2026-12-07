@@ -1,0 +1,60 @@
+{
+  "$schema": "../project.schema.json",
+  "name": "expr-calc",
+  "title": "Expression calculator",
+  "shortDescription": "A command-line style C++17 expression evaluator running in a browser terminal.",
+  "description": "A recursive-descent parser written in header-only C++17: operators with correct precedence and right-associative exponentiation, unary minus, functions, constants, named variables and an ans register. Input is length- and depth-limited, so hostile expressions return an error instead of crashing. The page provides the terminal UI and calls the exported calc_eval() through Module.ccall; all output is inserted as text, never HTML.",
+  "repository": "https://github.com/0xakhii/Portfolio-ojamal/tree/main/projects/expr-calc",
+  "technologies": [
+    "C++17",
+    "WebAssembly",
+    "Emscripten",
+    "CMake"
+  ],
+  "build": {
+    "command": "./build-browser.sh",
+    "instructions": [
+      "Install emsdk 4.0.9: emsdk install 4.0.9 && emsdk activate 4.0.9 && source emsdk_env.sh",
+      "Install CMake >= 3.20 and Node >= 20",
+      "cd projects/expr-calc && ./build-browser.sh --test",
+      "Output is written to projects/expr-calc/public/"
+    ]
+  },
+  "controls": [
+    {
+      "input": "keyboard",
+      "action": "Type an expression and press Enter; Up/Down recalls history"
+    },
+    {
+      "input": "keyboard",
+      "action": "Commands: help, vars, clear. Assign with x = 3*4 and reuse x or ans"
+    },
+    {
+      "input": "touch",
+      "action": "Tap the input field, type, and use the Run button"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "screenshots/poster.svg",
+      "alt": "A terminal session evaluating arithmetic expressions and showing a domain error for sqrt(-1)"
+    }
+  ],
+  "license": "MIT",
+  "status": "stable",
+  "route": "/demos/expr-calc",
+  "minBrowser": {
+    "chrome": 97,
+    "firefox": 102,
+    "safari": 16,
+    "requires": [
+      "WebAssembly"
+    ]
+  },
+  "demo": {
+    "mode": "console",
+    "aspectRatio": "4/3",
+    "fallbackImage": "poster.svg"
+  },
+  "order": 30
+}

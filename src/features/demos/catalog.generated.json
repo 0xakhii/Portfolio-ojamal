@@ -1,0 +1,574 @@
+[
+  {
+    "name": "cub3d",
+    "title": "Cub3D Raycaster",
+    "shortDescription": "A Wolfenstein-style DDA raycasting engine ported from 42 C to C++17 and SDL2, running in WebAssembly.",
+    "description": "Inspired by Omar's 42 School Cub3D project, this engine parses .cub map files (ceiling/floor RGB colors, closed-wall validation, N/S/E/W spawns) and traces per-column rays with Digital Differential Analysis (DDA) into a streaming SDL2 pixel buffer. Includes directional procedural wall textures, distance fog shading, sliding collision, and a toggleable 2D minimap showing the live 60-ray FOV fan.",
+    "repository": "https://github.com/0xakhii/Cub3d",
+    "technologies": [
+      "C++17",
+      "C",
+      "SDL2",
+      "WebAssembly",
+      "Emscripten",
+      "CMake"
+    ],
+    "build": {
+      "command": "./build-browser.sh",
+      "instructions": [
+        "Install emsdk 4.0.9: emsdk install 4.0.9 && emsdk activate 4.0.9 && source emsdk_env.sh",
+        "Install CMake >= 3.20 and Node >= 20",
+        "cd projects/cub3d && ./build-browser.sh --test",
+        "Output is written to projects/cub3d/public/"
+      ]
+    },
+    "controls": [
+      {
+        "input": "keyboard",
+        "action": "W/S or Up/Down move; A/D strafe; Left/Right or Q/E rotate; M toggles minimap; N switches map; R resets"
+      },
+      {
+        "input": "mouse",
+        "action": "Click and drag on the canvas to rotate and move smoothly"
+      },
+      {
+        "input": "touch",
+        "action": "Touch and drag to look around and walk, or use the action bar buttons below"
+      },
+      {
+        "input": "ui",
+        "action": "Pause, Reset, Minimap, Next Map, Turn Left, Turn Right and Fullscreen buttons"
+      }
+    ],
+    "screenshots": [
+      {
+        "src": "demo-media/cub3d/poster.svg",
+        "alt": "First-person raycasted corridor in obsidian and gold with a 2D minimap showing the field-of-view cone"
+      }
+    ],
+    "license": "MIT",
+    "status": "stable",
+    "route": "/demos/cub3d",
+    "minBrowser": {
+      "chrome": 97,
+      "firefox": 102,
+      "safari": 16,
+      "requires": [
+        "WebAssembly",
+        "WebGL"
+      ]
+    },
+    "demo": {
+      "mode": "canvas",
+      "aspectRatio": "16/10",
+      "fallbackImage": "poster.svg"
+    },
+    "order": 5,
+    "entry": "wasm/cub3d/index.html",
+    "available": true,
+    "fallbackImage": "demo-media/cub3d/poster.svg",
+    "buildInfo": {
+      "emscripten": "4.0.9",
+      "buildType": "Release",
+      "builtAt": "2026-12-07T12:09:19.387Z",
+      "initialLoad": {
+        "bytes": 923122,
+        "gzip": 266040,
+        "brotli": 212341
+      },
+      "files": [
+        {
+          "name": "index.html",
+          "bytes": 2130,
+          "sha256": "f8905973e2144ed2a917a289547ab194d1f2eb1696def16a823e24430ff0a4b1",
+          "gzip": 986,
+          "brotli": 782
+        },
+        {
+          "name": "host.css",
+          "bytes": 2991,
+          "sha256": "69b5ae8224cc0aa64e32ad2dadebb3678002bb5252232f1eef04f11aa2898c33",
+          "gzip": 1171,
+          "brotli": 951
+        },
+        {
+          "name": "host.js",
+          "bytes": 10953,
+          "sha256": "2b008fcc9d1b6cb597c9ad5fa56892c74bca435d94504a1e23f99f523baaf2fe",
+          "gzip": 3490,
+          "brotli": 2984
+        },
+        {
+          "name": "cub3d.js",
+          "bytes": 177189,
+          "sha256": "b5c07736c3ba49ed51a93b50aedb50da8d757931672dec4f4e2b390d2affac06",
+          "gzip": 42576,
+          "brotli": 36891
+        },
+        {
+          "name": "cub3d.wasm",
+          "bytes": 729859,
+          "sha256": "a33a7c50ea2778441b25d85162e9a548263805541b1155bfdcbc1d09e1296b8c",
+          "gzip": 217817,
+          "brotli": 170733
+        }
+      ]
+    }
+  },
+  {
+    "name": "boids-flocking",
+    "title": "Boids flocking",
+    "shortDescription": "A real-time flocking simulation in C++17 and SDL2 with up to thousands of boids, compiled to WebAssembly.",
+    "description": "Each boid follows three local rules — separation, alignment and cohesion — and the emergent behaviour looks like a murmuration. The simulation core (flock.hpp) is dependency-free C++17 that uses a uniform spatial grid so neighbour search stays close to O(n); it is unit-tested natively. The SDL2 front-end batches every boid into a single SDL_RenderGeometry call. Pointer input (mouse, touch and pen) is forwarded from the page, so the same code path serves desktop and mobile.",
+    "repository": "https://github.com/0xakhii/Portfolio-ojamal/tree/main/projects/boids-flocking",
+    "technologies": [
+      "C++17",
+      "SDL2",
+      "WebAssembly",
+      "Emscripten",
+      "CMake"
+    ],
+    "build": {
+      "command": "./build-browser.sh",
+      "instructions": [
+        "Install emsdk 4.0.9: emsdk install 4.0.9 && emsdk activate 4.0.9 && source emsdk_env.sh",
+        "Install CMake >= 3.20 and Node >= 20",
+        "cd projects/boids-flocking && ./build-browser.sh --test",
+        "Output is written to projects/boids-flocking/public/ (the SDL2 port is fetched and cached by Emscripten on first build)"
+      ]
+    },
+    "controls": [
+      {
+        "input": "mouse",
+        "action": "Move the cursor to scare the flock; hold the left button to attract it"
+      },
+      {
+        "input": "touch",
+        "action": "Touch and hold to attract the flock"
+      },
+      {
+        "input": "keyboard",
+        "action": "R resets, + adds 250 boids, - removes 250 (focus the canvas first; Esc returns to the controls)"
+      },
+      {
+        "input": "ui",
+        "action": "Pause, Reset, More boids, Fewer boids and Fullscreen buttons below the canvas"
+      }
+    ],
+    "screenshots": [
+      {
+        "src": "demo-media/boids-flocking/poster.svg",
+        "alt": "Hundreds of small colored triangles swirling in flock formations on a dark background"
+      }
+    ],
+    "license": "MIT",
+    "status": "stable",
+    "route": "/demos/boids-flocking",
+    "minBrowser": {
+      "chrome": 97,
+      "firefox": 102,
+      "safari": 16,
+      "requires": [
+        "WebAssembly",
+        "WebGL"
+      ]
+    },
+    "demo": {
+      "mode": "canvas",
+      "aspectRatio": "16/10",
+      "fallbackImage": "poster.svg"
+    },
+    "order": 10,
+    "entry": "wasm/boids-flocking/index.html",
+    "available": true,
+    "fallbackImage": "demo-media/boids-flocking/poster.svg",
+    "buildInfo": {
+      "emscripten": "4.0.9",
+      "buildType": "Release",
+      "builtAt": "2026-12-07T12:09:05.504Z",
+      "initialLoad": {
+        "bytes": 823084,
+        "gzip": 233752,
+        "brotli": 187395
+      },
+      "files": [
+        {
+          "name": "index.html",
+          "bytes": 2127,
+          "sha256": "50e1d5281555c814a13d2636e93aa35f039624dbefe1622e0645da10633f7598",
+          "gzip": 968,
+          "brotli": 766
+        },
+        {
+          "name": "host.css",
+          "bytes": 2991,
+          "sha256": "69b5ae8224cc0aa64e32ad2dadebb3678002bb5252232f1eef04f11aa2898c33",
+          "gzip": 1171,
+          "brotli": 951
+        },
+        {
+          "name": "host.js",
+          "bytes": 10953,
+          "sha256": "2b008fcc9d1b6cb597c9ad5fa56892c74bca435d94504a1e23f99f523baaf2fe",
+          "gzip": 3490,
+          "brotli": 2984
+        },
+        {
+          "name": "boids-flocking.js",
+          "bytes": 176251,
+          "sha256": "4af6c3e54d87886d69a3d0b4c19ef171679f1c8c3acc7dd6f784955dda8bc0f7",
+          "gzip": 42272,
+          "brotli": 36621
+        },
+        {
+          "name": "boids-flocking.wasm",
+          "bytes": 630762,
+          "sha256": "f27a62eaec0ec3ed7c47d8abd0d5d63be2642b5c02cc25e08b5fe41580e28daf",
+          "gzip": 185851,
+          "brotli": 146073
+        }
+      ]
+    }
+  },
+  {
+    "name": "so-long",
+    "title": "so_long (2D Tile Game)",
+    "shortDescription": "A 2D tile-grid adventure ported from 42 C/MiniLibX to SDL2 and WebAssembly with flood-fill map validation.",
+    "description": "Ported from Omar's 42 School so_long project. Loads the original .ber levels, verifies rectangular perimeter walls and solvability with the same dual flood-fill pass from path.c (all collectibles reachable before entering the exit), and renders animated collectibles, directional player movement, exit portal state, and a live move counter in SDL2.",
+    "repository": "https://github.com/0xakhii/42-cursus/tree/main/so_long",
+    "technologies": [
+      "C++17",
+      "C",
+      "SDL2",
+      "WebAssembly",
+      "Emscripten",
+      "CMake"
+    ],
+    "build": {
+      "command": "./build-browser.sh",
+      "instructions": [
+        "Install emsdk 4.0.9: emsdk install 4.0.9 && emsdk activate 4.0.9 && source emsdk_env.sh",
+        "Install CMake >= 3.20 and Node >= 20",
+        "cd projects/so-long && ./build-browser.sh --test",
+        "Output is written to projects/so-long/public/"
+      ]
+    },
+    "controls": [
+      {
+        "input": "keyboard",
+        "action": "WASD or Arrow keys move the player; R resets the level; N advances to the next level"
+      },
+      {
+        "input": "mouse",
+        "action": "Click on the grid toward any direction from the player to step one tile"
+      },
+      {
+        "input": "touch",
+        "action": "Tap a direction relative to the player or use the directional buttons below"
+      },
+      {
+        "input": "ui",
+        "action": "Pause, Reset, Next Level, Up, Down, Left, Right and Fullscreen buttons"
+      }
+    ],
+    "screenshots": [
+      {
+        "src": "demo-media/so-long/poster.svg",
+        "alt": "Top-down obsidian maze with glowing antique-gold collectibles, player glyph, and exit portal"
+      }
+    ],
+    "license": "MIT",
+    "status": "stable",
+    "route": "/demos/so-long",
+    "minBrowser": {
+      "chrome": 97,
+      "firefox": 102,
+      "safari": 16,
+      "requires": [
+        "WebAssembly",
+        "WebGL"
+      ]
+    },
+    "demo": {
+      "mode": "canvas",
+      "aspectRatio": "16/10",
+      "fallbackImage": "poster.svg"
+    },
+    "order": 15,
+    "entry": "wasm/so-long/index.html",
+    "available": true,
+    "fallbackImage": "demo-media/so-long/poster.svg",
+    "buildInfo": {
+      "emscripten": "4.0.9",
+      "buildType": "Release",
+      "builtAt": "2026-12-07T12:09:50.781Z",
+      "initialLoad": {
+        "bytes": 924892,
+        "gzip": 266495,
+        "brotli": 212423
+      },
+      "files": [
+        {
+          "name": "index.html",
+          "bytes": 2142,
+          "sha256": "278375a8ad00b55f47cb76c208726884588e61e2e2b2c3c1e8725ca1079b9809",
+          "gzip": 996,
+          "brotli": 787
+        },
+        {
+          "name": "host.css",
+          "bytes": 2991,
+          "sha256": "69b5ae8224cc0aa64e32ad2dadebb3678002bb5252232f1eef04f11aa2898c33",
+          "gzip": 1171,
+          "brotli": 951
+        },
+        {
+          "name": "host.js",
+          "bytes": 10953,
+          "sha256": "2b008fcc9d1b6cb597c9ad5fa56892c74bca435d94504a1e23f99f523baaf2fe",
+          "gzip": 3490,
+          "brotli": 2984
+        },
+        {
+          "name": "so-long.js",
+          "bytes": 177191,
+          "sha256": "00d4cc501f3cfbc70b3112a307e9bb199abf616ad43f5f7b9c0efec55271b02b",
+          "gzip": 42578,
+          "brotli": 36874
+        },
+        {
+          "name": "so-long.wasm",
+          "bytes": 731615,
+          "sha256": "330a1defa5c3322fc2d76c1b41299da0e7e9a9af42ada62bf92d82a3094ab088",
+          "gzip": 218260,
+          "brotli": 170827
+        }
+      ]
+    }
+  },
+  {
+    "name": "push-swap",
+    "title": "push_swap Visualizer",
+    "shortDescription": "Real-time visualizer of Omar's 42 two-stack chunk sorting algorithm compiled to C++17, SDL2, and WebAssembly.",
+    "description": "Ports the two-stack instruction machine (sa, sb, ss, pa, pb, ra, rb, rr, rra, rrb, rrr) and range-chunk butterfly strategy from Omar's 42 push_swap project (ranges 4, 15, and 40 plus greedy max-pullback). Precomputes the exact minimal move sequence for shuffled inputs and animates both stacks side by side in SDL2.",
+    "repository": "https://github.com/0xakhii/42-cursus/tree/main/push_swap",
+    "technologies": [
+      "C++17",
+      "C",
+      "SDL2",
+      "WebAssembly",
+      "Emscripten",
+      "CMake"
+    ],
+    "build": {
+      "command": "./build-browser.sh",
+      "instructions": [
+        "Install emsdk 4.0.9: emsdk install 4.0.9 && emsdk activate 4.0.9 && source emsdk_env.sh",
+        "Install CMake >= 3.20 and Node >= 20",
+        "cd projects/push-swap && ./build-browser.sh --test",
+        "Output is written to projects/push-swap/public/"
+      ]
+    },
+    "controls": [
+      {
+        "input": "keyboard",
+        "action": "R shuffles 50 items; 1 shuffles 20; 2 shuffles 100; + / - adjusts speed; Space replays"
+      },
+      {
+        "input": "mouse",
+        "action": "Click on the canvas to trigger a new shuffle or replay"
+      },
+      {
+        "input": "touch",
+        "action": "Tap the canvas to reshuffle, or use the Shuffle and Speed buttons below"
+      },
+      {
+        "input": "ui",
+        "action": "Pause, Shuffle 50, Shuffle 100, Faster, Slower, Restart and Fullscreen buttons"
+      }
+    ],
+    "screenshots": [
+      {
+        "src": "demo-media/push-swap/poster.svg",
+        "alt": "Side-by-side Stack A and Stack B bars shaded from charcoal to antique gold mid-partition with operation counters"
+      }
+    ],
+    "license": "MIT",
+    "status": "stable",
+    "route": "/demos/push-swap",
+    "minBrowser": {
+      "chrome": 97,
+      "firefox": 102,
+      "safari": 16,
+      "requires": [
+        "WebAssembly",
+        "WebGL"
+      ]
+    },
+    "demo": {
+      "mode": "canvas",
+      "aspectRatio": "16/10",
+      "fallbackImage": "poster.svg"
+    },
+    "order": 25,
+    "entry": "wasm/push-swap/index.html",
+    "available": true,
+    "fallbackImage": "demo-media/push-swap/poster.svg",
+    "buildInfo": {
+      "emscripten": "4.0.9",
+      "buildType": "Release",
+      "builtAt": "2026-12-07T12:09:36.387Z",
+      "initialLoad": {
+        "bytes": 841541,
+        "gzip": 240124,
+        "brotli": 192093
+      },
+      "files": [
+        {
+          "name": "index.html",
+          "bytes": 2149,
+          "sha256": "b8893c2bc43ae08a2d08469749d5967f526280ab7322709ad446ca98aa790cbd",
+          "gzip": 993,
+          "brotli": 784
+        },
+        {
+          "name": "host.css",
+          "bytes": 2991,
+          "sha256": "69b5ae8224cc0aa64e32ad2dadebb3678002bb5252232f1eef04f11aa2898c33",
+          "gzip": 1171,
+          "brotli": 951
+        },
+        {
+          "name": "host.js",
+          "bytes": 10953,
+          "sha256": "2b008fcc9d1b6cb597c9ad5fa56892c74bca435d94504a1e23f99f523baaf2fe",
+          "gzip": 3490,
+          "brotli": 2984
+        },
+        {
+          "name": "push-swap.js",
+          "bytes": 176246,
+          "sha256": "33656ab75c01fb6ba27993e8977eb8e36bc1399cf733a0b57bc219003163346a",
+          "gzip": 42264,
+          "brotli": 36616
+        },
+        {
+          "name": "push-swap.wasm",
+          "bytes": 649202,
+          "sha256": "14e748036c98c263da6d2edbf510953b3a5c4c3945835f0cb933cef7766c3eef",
+          "gzip": 192206,
+          "brotli": 150758
+        }
+      ]
+    }
+  },
+  {
+    "name": "expr-calc",
+    "title": "Expression calculator",
+    "shortDescription": "A command-line style C++17 expression evaluator running in a browser terminal.",
+    "description": "A recursive-descent parser written in header-only C++17: operators with correct precedence and right-associative exponentiation, unary minus, functions, constants, named variables and an ans register. Input is length- and depth-limited, so hostile expressions return an error instead of crashing. The page provides the terminal UI and calls the exported calc_eval() through Module.ccall; all output is inserted as text, never HTML.",
+    "repository": "https://github.com/0xakhii/Portfolio-ojamal/tree/main/projects/expr-calc",
+    "technologies": [
+      "C++17",
+      "WebAssembly",
+      "Emscripten",
+      "CMake"
+    ],
+    "build": {
+      "command": "./build-browser.sh",
+      "instructions": [
+        "Install emsdk 4.0.9: emsdk install 4.0.9 && emsdk activate 4.0.9 && source emsdk_env.sh",
+        "Install CMake >= 3.20 and Node >= 20",
+        "cd projects/expr-calc && ./build-browser.sh --test",
+        "Output is written to projects/expr-calc/public/"
+      ]
+    },
+    "controls": [
+      {
+        "input": "keyboard",
+        "action": "Type an expression and press Enter; Up/Down recalls history"
+      },
+      {
+        "input": "keyboard",
+        "action": "Commands: help, vars, clear. Assign with x = 3*4 and reuse x or ans"
+      },
+      {
+        "input": "touch",
+        "action": "Tap the input field, type, and use the Run button"
+      }
+    ],
+    "screenshots": [
+      {
+        "src": "demo-media/expr-calc/poster.svg",
+        "alt": "A terminal session evaluating arithmetic expressions and showing a domain error for sqrt(-1)"
+      }
+    ],
+    "license": "MIT",
+    "status": "stable",
+    "route": "/demos/expr-calc",
+    "minBrowser": {
+      "chrome": 97,
+      "firefox": 102,
+      "safari": 16,
+      "requires": [
+        "WebAssembly"
+      ]
+    },
+    "demo": {
+      "mode": "console",
+      "aspectRatio": "4/3",
+      "fallbackImage": "poster.svg"
+    },
+    "order": 30,
+    "entry": "wasm/expr-calc/index.html",
+    "available": true,
+    "fallbackImage": "demo-media/expr-calc/poster.svg",
+    "buildInfo": {
+      "emscripten": "4.0.9",
+      "buildType": "Release",
+      "builtAt": "2026-12-07T12:09:24.187Z",
+      "initialLoad": {
+        "bytes": 108295,
+        "gzip": 51692,
+        "brotli": 45221
+      },
+      "files": [
+        {
+          "name": "index.html",
+          "bytes": 2106,
+          "sha256": "c25dcd457f179d347cdde96e3e918ac8fce691a9e81aaaf842bff53440f07dcf",
+          "gzip": 954,
+          "brotli": 745
+        },
+        {
+          "name": "host.css",
+          "bytes": 2991,
+          "sha256": "69b5ae8224cc0aa64e32ad2dadebb3678002bb5252232f1eef04f11aa2898c33",
+          "gzip": 1171,
+          "brotli": 951
+        },
+        {
+          "name": "host.js",
+          "bytes": 10953,
+          "sha256": "2b008fcc9d1b6cb597c9ad5fa56892c74bca435d94504a1e23f99f523baaf2fe",
+          "gzip": 3490,
+          "brotli": 2984
+        },
+        {
+          "name": "expr-calc.js",
+          "bytes": 17118,
+          "sha256": "41032df54da7f2be8197f35516e19b368bdb8c25247cd12520bc1a717980cbf1",
+          "gzip": 5478,
+          "brotli": 4991
+        },
+        {
+          "name": "expr-calc.wasm",
+          "bytes": 75127,
+          "sha256": "e762e453261dc5cd332c640dc9abc5fbb42df8556f53a9eba606a8aaedf5c62c",
+          "gzip": 40599,
+          "brotli": 35550
+        }
+      ]
+    }
+  }
+]

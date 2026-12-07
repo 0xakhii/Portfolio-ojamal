@@ -1,0 +1,48 @@
+{
+  "slug": "cub3d",
+  "buildType": "Release",
+  "emscripten": "4.0.9",
+  "builtAt": "2026-12-07T12:09:19.387Z",
+  "files": [
+    {
+      "name": "index.html",
+      "bytes": 2130,
+      "sha256": "f8905973e2144ed2a917a289547ab194d1f2eb1696def16a823e24430ff0a4b1",
+      "gzip": 986,
+      "brotli": 782
+    },
+    {
+      "name": "host.css",
+      "bytes": 2991,
+      "sha256": "69b5ae8224cc0aa64e32ad2dadebb3678002bb5252232f1eef04f11aa2898c33",
+      "gzip": 1171,
+      "brotli": 951
+    },
+    {
+      "name": "host.js",
+      "bytes": 10953,
+      "sha256": "2b008fcc9d1b6cb597c9ad5fa56892c74bca435d94504a1e23f99f523baaf2fe",
+      "gzip": 3490,
+      "brotli": 2984
+    },
+    {
+      "name": "cub3d.js",
+      "bytes": 177189,
+      "sha256": "b5c07736c3ba49ed51a93b50aedb50da8d757931672dec4f4e2b390d2affac06",
+      "gzip": 42576,
+      "brotli": 36891
+    },
+    {
+      "name": "cub3d.wasm",
+      "bytes": 729859,
+      "sha256": "a33a7c50ea2778441b25d85162e9a548263805541b1155bfdcbc1d09e1296b8c",
+      "gzip": 217817,
+      "brotli": 170733
+    }
+  ],
+  "initialLoad": {
+    "bytes": 923122,
+    "gzip": 266040,
+    "brotli": 212341
+  }
+}

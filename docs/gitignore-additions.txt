@@ -1,0 +1,3 @@
+projects/*/build/
+playwright-report/
+test-results/

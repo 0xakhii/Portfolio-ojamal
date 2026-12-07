@@ -9,7 +9,15 @@
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
     "lint": "eslint .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "demos:validate": "node scripts/validate-projects.mjs",
+    "demos:build": "bash scripts/build-all.sh --test",
+    "demos:sync": "node scripts/sync-demos.mjs",
+    "demos:serve": "node scripts/serve-demos.mjs",
+    "test:demos": "node scripts/run-demo-tests.mjs",
+    "typecheck:demos": "tsc -p tsconfig.demos.json",
+    "test:e2e": "playwright test -c e2e/playwright.config.ts",
+    "build:prod": "npm run demos:sync && npm run build"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
@@ -68,7 +76,6 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.32.0",
-    "@types/node": "^22.16.5",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "@vitejs/plugin-react": "^5.2.0",
@@ -82,6 +89,11 @@
     "prettier": "^3.7.3",
     "typescript": "^5.8.3",
     "typescript-eslint": "^8.56.1",
-    "vite": "^8.1.0"
+    "vite": "^8.1.0",
+    "ajv": "8.17.1",
+    "tsx": "^4.20.0",
+    "jsdom": "^26.0.0",
+    "@playwright/test": "^1.50.0",
+    "@types/node": "^22"
   }
 }

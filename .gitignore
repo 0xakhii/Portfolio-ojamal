@@ -26,3 +26,9 @@ npm-debug.log*
 
 # Bun
 bun.lockb
+
+# WebAssembly demo builds & Playwright reports
+projects/*/build/
+playwright-report/
+test-results/
+

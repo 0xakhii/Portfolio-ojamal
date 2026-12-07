@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800">
+  <rect width="1280" height="800" fill="#0b0d13"/>
+  <rect x="0" y="0" width="1280" height="72" fill="#14161e"/>
+  <text x="48" y="45" fill="#c9a84c" font-family="monospace" font-size="24" letter-spacing="3">OPS:318/642 | A:28 B:22 | PB</text>
+  <text x="56" y="114" fill="#969187" font-family="monospace" font-size="22" letter-spacing="4">STACK A</text>
+  <text x="668" y="114" fill="#969187" font-family="monospace" font-size="22" letter-spacing="4">STACK B</text>
+  <rect x="48" y="132" width="568" height="600" fill="none" stroke="#1e222e" stroke-width="2"/>
+  <rect x="660" y="132" width="568" height="600" fill="none" stroke="#1e222e" stroke-width="2"/>
+  <g transform="translate(58,144)">
+    <rect y="0" width="460" height="22" fill="#f0d78c"/>
+    <rect y="32" width="380" height="22" fill="#c9a84c"/>
+    <rect y="64" width="510" height="22" fill="#d8b962"/>
+    <rect y="96" width="290" height="22" fill="#a88c42"/>
+    <rect y="128" width="420" height="22" fill="#c9a84c"/>
+    <rect y="160" width="340" height="22" fill="#b49648"/>
+    <rect y="192" width="490" height="22" fill="#d8b962"/>
+    <rect y="224" width="240" height="22" fill="#8d763a"/>
+    <rect y="256" width="445" height="22" fill="#c9a84c"/>
+    <rect y="288" width="310" height="22" fill="#9e843f"/>
+    <rect y="320" width="530" height="22" fill="#e2c777"/>
+    <rect y="352" width="210" height="22" fill="#7d6a36"/>
+    <rect y="384" width="390" height="22" fill="#b89a4a"/>
+    <rect y="416" width="470" height="22" fill="#d2b45d"/>
+    <rect y="448" width="270" height="22" fill="#947c3c"/>
+  </g>
+  <g transform="translate(670,144)">
+    <rect y="0" width="180" height="22" fill="#f0d78c"/>
+    <rect y="32" width="150" height="22" fill="#a88c42"/>
+    <rect y="64" width="120" height="22" fill="#8b7438"/>
+    <rect y="96" width="95" height="22" fill="#7a6734"/>
+    <rect y="128" width="195" height="22" fill="#c9a84c"/>
+    <rect y="160" width="70" height="22" fill="#695a30"/>
+    <rect y="192" width="135" height="22" fill="#967e3d"/>
+    <rect y="224" width="110" height="22" fill="#847037"/>
+    <rect y="256" width="55" height="22" fill="#5d512d"/>
+    <rect y="288" width="165" height="22" fill="#b49648"/>
+    <rect y="320" width="82" height="22" fill="#736132"/>
+  </g>
+  <rect x="0" y="790" width="640" height="10" fill="#c9a84c"/>
+</svg>

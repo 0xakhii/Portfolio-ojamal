@@ -1,0 +1,67 @@
+{
+  "$schema": "../project.schema.json",
+  "name": "cub3d",
+  "title": "Cub3D Raycaster",
+  "shortDescription": "A Wolfenstein-style DDA raycasting engine ported from 42 C to C++17 and SDL2, running in WebAssembly.",
+  "description": "Inspired by Omar's 42 School Cub3D project, this engine parses .cub map files (ceiling/floor RGB colors, closed-wall validation, N/S/E/W spawns) and traces per-column rays with Digital Differential Analysis (DDA) into a streaming SDL2 pixel buffer. Includes directional procedural wall textures, distance fog shading, sliding collision, and a toggleable 2D minimap showing the live 60-ray FOV fan.",
+  "repository": "https://github.com/0xakhii/Cub3d",
+  "technologies": [
+    "C++17",
+    "C",
+    "SDL2",
+    "WebAssembly",
+    "Emscripten",
+    "CMake"
+  ],
+  "build": {
+    "command": "./build-browser.sh",
+    "instructions": [
+      "Install emsdk 4.0.9: emsdk install 4.0.9 && emsdk activate 4.0.9 && source emsdk_env.sh",
+      "Install CMake >= 3.20 and Node >= 20",
+      "cd projects/cub3d && ./build-browser.sh --test",
+      "Output is written to projects/cub3d/public/"
+    ]
+  },
+  "controls": [
+    {
+      "input": "keyboard",
+      "action": "W/S or Up/Down move; A/D strafe; Left/Right or Q/E rotate; M toggles minimap; N switches map; R resets"
+    },
+    {
+      "input": "mouse",
+      "action": "Click and drag on the canvas to rotate and move smoothly"
+    },
+    {
+      "input": "touch",
+      "action": "Touch and drag to look around and walk, or use the action bar buttons below"
+    },
+    {
+      "input": "ui",
+      "action": "Pause, Reset, Minimap, Next Map, Turn Left, Turn Right and Fullscreen buttons"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "screenshots/poster.svg",
+      "alt": "First-person raycasted corridor in obsidian and gold with a 2D minimap showing the field-of-view cone"
+    }
+  ],
+  "license": "MIT",
+  "status": "stable",
+  "route": "/demos/cub3d",
+  "minBrowser": {
+    "chrome": 97,
+    "firefox": 102,
+    "safari": 16,
+    "requires": [
+      "WebAssembly",
+      "WebGL"
+    ]
+  },
+  "demo": {
+    "mode": "canvas",
+    "aspectRatio": "16/10",
+    "fallbackImage": "poster.svg"
+  },
+  "order": 5
+}

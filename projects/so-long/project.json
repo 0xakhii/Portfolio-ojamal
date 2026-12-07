@@ -1,0 +1,67 @@
+{
+  "$schema": "../project.schema.json",
+  "name": "so-long",
+  "title": "so_long (2D Tile Game)",
+  "shortDescription": "A 2D tile-grid adventure ported from 42 C/MiniLibX to SDL2 and WebAssembly with flood-fill map validation.",
+  "description": "Ported from Omar's 42 School so_long project. Loads the original .ber levels, verifies rectangular perimeter walls and solvability with the same dual flood-fill pass from path.c (all collectibles reachable before entering the exit), and renders animated collectibles, directional player movement, exit portal state, and a live move counter in SDL2.",
+  "repository": "https://github.com/0xakhii/42-cursus/tree/main/so_long",
+  "technologies": [
+    "C++17",
+    "C",
+    "SDL2",
+    "WebAssembly",
+    "Emscripten",
+    "CMake"
+  ],
+  "build": {
+    "command": "./build-browser.sh",
+    "instructions": [
+      "Install emsdk 4.0.9: emsdk install 4.0.9 && emsdk activate 4.0.9 && source emsdk_env.sh",
+      "Install CMake >= 3.20 and Node >= 20",
+      "cd projects/so-long && ./build-browser.sh --test",
+      "Output is written to projects/so-long/public/"
+    ]
+  },
+  "controls": [
+    {
+      "input": "keyboard",
+      "action": "WASD or Arrow keys move the player; R resets the level; N advances to the next level"
+    },
+    {
+      "input": "mouse",
+      "action": "Click on the grid toward any direction from the player to step one tile"
+    },
+    {
+      "input": "touch",
+      "action": "Tap a direction relative to the player or use the directional buttons below"
+    },
+    {
+      "input": "ui",
+      "action": "Pause, Reset, Next Level, Up, Down, Left, Right and Fullscreen buttons"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "screenshots/poster.svg",
+      "alt": "Top-down obsidian maze with glowing antique-gold collectibles, player glyph, and exit portal"
+    }
+  ],
+  "license": "MIT",
+  "status": "stable",
+  "route": "/demos/so-long",
+  "minBrowser": {
+    "chrome": 97,
+    "firefox": 102,
+    "safari": 16,
+    "requires": [
+      "WebAssembly",
+      "WebGL"
+    ]
+  },
+  "demo": {
+    "mode": "canvas",
+    "aspectRatio": "16/10",
+    "fallbackImage": "poster.svg"
+  },
+  "order": 15
+}

@@ -1,0 +1,11 @@
+dist/
+.output/
+.vinxi/
+public/wasm/
+public/demo-media/
+projects/
+src/routeTree.gen.ts
+playwright-report/
+test-results/
+package-lock.json
+docs/
