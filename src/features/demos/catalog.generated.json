@@ -1,0 +1,226 @@
+[
+  {
+    "name": "boids-flocking",
+    "title": "Boids flocking",
+    "shortDescription": "A real-time flocking simulation in C++17 and SDL2 with up to thousands of boids, compiled to WebAssembly.",
+    "description": "Each boid follows three local rules — separation, alignment and cohesion — and the emergent behaviour looks like a murmuration. The simulation core (flock.hpp) is dependency-free C++17 that uses a uniform spatial grid so neighbour search stays close to O(n); it is unit-tested natively. The SDL2 front-end batches every boid into a single SDL_RenderGeometry call. Pointer input (mouse, touch and pen) is forwarded from the page, so the same code path serves desktop and mobile.",
+    "repository": "https://github.com/0xakhii/Portfolio-ojamal/tree/main/projects/boids-flocking",
+    "technologies": [
+      "C++17",
+      "SDL2",
+      "WebAssembly",
+      "Emscripten",
+      "CMake"
+    ],
+    "build": {
+      "command": "./build-browser.sh",
+      "instructions": [
+        "Install emsdk 4.0.9: emsdk install 4.0.9 && emsdk activate 4.0.9 && source emsdk_env.sh",
+        "Install CMake >= 3.20 and Node >= 20",
+        "cd projects/boids-flocking && ./build-browser.sh --test",
+        "Output is written to projects/boids-flocking/public/ (the SDL2 port is fetched and cached by Emscripten on first build)"
+      ]
+    },
+    "controls": [
+      {
+        "input": "mouse",
+        "action": "Move the cursor to scare the flock; hold the left button to attract it"
+      },
+      {
+        "input": "touch",
+        "action": "Touch and hold to attract the flock"
+      },
+      {
+        "input": "keyboard",
+        "action": "R resets, + adds 250 boids, - removes 250 (focus the canvas first; Esc returns to the controls)"
+      },
+      {
+        "input": "ui",
+        "action": "Pause, Reset, More boids, Fewer boids and Fullscreen buttons below the canvas"
+      }
+    ],
+    "screenshots": [
+      {
+        "src": "demo-media/boids-flocking/poster.svg",
+        "alt": "Hundreds of small colored triangles swirling in flock formations on a dark background"
+      }
+    ],
+    "license": "MIT",
+    "status": "stable",
+    "route": "/demos/boids-flocking",
+    "minBrowser": {
+      "chrome": 97,
+      "firefox": 102,
+      "safari": 16,
+      "requires": [
+        "WebAssembly",
+        "WebGL"
+      ]
+    },
+    "demo": {
+      "mode": "canvas",
+      "aspectRatio": "16/10",
+      "fallbackImage": "poster.svg"
+    },
+    "order": 10,
+    "entry": "wasm/boids-flocking/index.html",
+    "available": true,
+    "fallbackImage": "demo-media/boids-flocking/poster.svg",
+    "buildInfo": {
+      "emscripten": "4.0.9",
+      "buildType": "Release",
+      "builtAt": "2026-12-03T20:43:13.240Z",
+      "initialLoad": {
+        "bytes": 822457,
+        "gzip": 231882,
+        "brotli": 187410
+      },
+      "files": [
+        {
+          "name": "index.html",
+          "bytes": 2127,
+          "sha256": "50e1d5281555c814a13d2636e93aa35f039624dbefe1622e0645da10633f7598",
+          "gzip": 974,
+          "brotli": 766
+        },
+        {
+          "name": "host.css",
+          "bytes": 2991,
+          "sha256": "69b5ae8224cc0aa64e32ad2dadebb3678002bb5252232f1eef04f11aa2898c33",
+          "gzip": 1173,
+          "brotli": 951
+        },
+        {
+          "name": "host.js",
+          "bytes": 10680,
+          "sha256": "ddb7a9c29ae1d4b80c5ec18aa7c03ca52cf2a8fbcf866030738aaa020737abf5",
+          "gzip": 3449,
+          "brotli": 2942
+        },
+        {
+          "name": "boids-flocking.js",
+          "bytes": 176251,
+          "sha256": "4af6c3e54d87886d69a3d0b4c19ef171679f1c8c3acc7dd6f784955dda8bc0f7",
+          "gzip": 42066,
+          "brotli": 36621
+        },
+        {
+          "name": "boids-flocking.wasm",
+          "bytes": 630408,
+          "sha256": "c80e66660fb378f8d2b290ffdf221a72444b4998473e07a527fbee72f56c91dd",
+          "gzip": 184220,
+          "brotli": 146130
+        }
+      ]
+    }
+  },
+  {
+    "name": "expr-calc",
+    "title": "Expression calculator",
+    "shortDescription": "A command-line style C++17 expression evaluator running in a browser terminal.",
+    "description": "A recursive-descent parser written in header-only C++17: operators with correct precedence and right-associative exponentiation, unary minus, functions, constants, named variables and an ans register. Input is length- and depth-limited, so hostile expressions return an error instead of crashing. The page provides the terminal UI and calls the exported calc_eval() through Module.ccall; all output is inserted as text, never HTML.",
+    "repository": "https://github.com/0xakhii/Portfolio-ojamal/tree/main/projects/expr-calc",
+    "technologies": [
+      "C++17",
+      "WebAssembly",
+      "Emscripten",
+      "CMake"
+    ],
+    "build": {
+      "command": "./build-browser.sh",
+      "instructions": [
+        "Install emsdk 4.0.9: emsdk install 4.0.9 && emsdk activate 4.0.9 && source emsdk_env.sh",
+        "Install CMake >= 3.20 and Node >= 20",
+        "cd projects/expr-calc && ./build-browser.sh --test",
+        "Output is written to projects/expr-calc/public/"
+      ]
+    },
+    "controls": [
+      {
+        "input": "keyboard",
+        "action": "Type an expression and press Enter; Up/Down recalls history"
+      },
+      {
+        "input": "keyboard",
+        "action": "Commands: help, vars, clear. Assign with x = 3*4 and reuse x or ans"
+      },
+      {
+        "input": "touch",
+        "action": "Tap the input field, type, and use the Run button"
+      }
+    ],
+    "screenshots": [
+      {
+        "src": "demo-media/expr-calc/poster.svg",
+        "alt": "A terminal session evaluating arithmetic expressions and showing a domain error for sqrt(-1)"
+      }
+    ],
+    "license": "MIT",
+    "status": "stable",
+    "route": "/demos/expr-calc",
+    "minBrowser": {
+      "chrome": 97,
+      "firefox": 102,
+      "safari": 16,
+      "requires": [
+        "WebAssembly"
+      ]
+    },
+    "demo": {
+      "mode": "console",
+      "aspectRatio": "4/3",
+      "fallbackImage": "poster.svg"
+    },
+    "order": 20,
+    "entry": "wasm/expr-calc/index.html",
+    "available": true,
+    "fallbackImage": "demo-media/expr-calc/poster.svg",
+    "buildInfo": {
+      "emscripten": "4.0.9",
+      "buildType": "Release",
+      "builtAt": "2026-12-03T20:43:21.542Z",
+      "initialLoad": {
+        "bytes": 107961,
+        "gzip": 51048,
+        "brotli": 45225
+      },
+      "files": [
+        {
+          "name": "index.html",
+          "bytes": 2106,
+          "sha256": "c25dcd457f179d347cdde96e3e918ac8fce691a9e81aaaf842bff53440f07dcf",
+          "gzip": 958,
+          "brotli": 745
+        },
+        {
+          "name": "host.css",
+          "bytes": 2991,
+          "sha256": "69b5ae8224cc0aa64e32ad2dadebb3678002bb5252232f1eef04f11aa2898c33",
+          "gzip": 1173,
+          "brotli": 951
+        },
+        {
+          "name": "host.js",
+          "bytes": 10680,
+          "sha256": "ddb7a9c29ae1d4b80c5ec18aa7c03ca52cf2a8fbcf866030738aaa020737abf5",
+          "gzip": 3449,
+          "brotli": 2942
+        },
+        {
+          "name": "expr-calc.js",
+          "bytes": 17118,
+          "sha256": "41032df54da7f2be8197f35516e19b368bdb8c25247cd12520bc1a717980cbf1",
+          "gzip": 5433,
+          "brotli": 4991
+        },
+        {
+          "name": "expr-calc.wasm",
+          "bytes": 75066,
+          "sha256": "d23f6ff3b7331a64ff7effb12c0bd0a9bba7ebbd0a7c6e357936c3b78ca8b2f4",
+          "gzip": 40035,
+          "brotli": 35596
+        }
+      ]
+    }
+  }
+]

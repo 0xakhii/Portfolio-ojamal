@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="30">
+<rect width="1280" height="800" fill="#0b0f1a"/>
+<g fill="#e6e9f2"><text x="60" y="90" fill="#9aa3b8">expr-calc (C++17 -&gt; WebAssembly). Type 'help' for commands.</text>
+<text x="60" y="170">&gt; 1+2*3</text><text x="60" y="215" fill="#7cf0d4">7</text>
+<text x="60" y="290">&gt; r = 4</text><text x="60" y="335" fill="#7cf0d4">4</text>
+<text x="60" y="410">&gt; pi * r^2</text><text x="60" y="455" fill="#7cf0d4">50.2654824574</text>
+<text x="60" y="530">&gt; sqrt(-1)</text><text x="60" y="575" fill="#ff8a8a">error: math domain error</text>
+<text x="60" y="650">&gt; ans</text></g></svg>

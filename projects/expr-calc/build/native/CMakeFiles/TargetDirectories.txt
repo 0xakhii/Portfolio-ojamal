@@ -1,0 +1,4 @@
+/home/ojamal/Downloads/portfolio/projects/expr-calc/build/native/CMakeFiles/calc_test.dir
+/home/ojamal/Downloads/portfolio/projects/expr-calc/build/native/CMakeFiles/test.dir
+/home/ojamal/Downloads/portfolio/projects/expr-calc/build/native/CMakeFiles/edit_cache.dir
+/home/ojamal/Downloads/portfolio/projects/expr-calc/build/native/CMakeFiles/rebuild_cache.dir

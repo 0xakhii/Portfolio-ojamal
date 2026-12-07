@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/ojamal/Downloads/portfolio/projects/boids-flocking/build/wasm-Release/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

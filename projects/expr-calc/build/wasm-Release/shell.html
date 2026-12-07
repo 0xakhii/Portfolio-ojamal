@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<meta name="referrer" content="strict-origin">
+<!-- Defence in depth for hosts that cannot send headers (e.g. GitHub Pages). Servers should ALSO send
+     the header version, which adds frame-ancestors. See docs/INTEGRATION.md. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; base-uri 'none'; form-action 'none'">
+<title>Expression calculator</title>
+<link rel="stylesheet" href="host.css">
+</head>
+<body data-slug="expr-calc" data-mode="console" data-cli-export="calc_eval" data-actions="" data-requires-webgl="0" data-fallback="poster.svg">
+<div id="stage" class="stage" data-state="loading">
+  <canvas id="canvas" tabindex="0" role="application" aria-label="Expression calculator interactive demo" aria-describedby="hint"></canvas>
+  <div class="cli" id="cli">
+    <pre id="console" role="log" aria-live="polite" aria-label="Program output" tabindex="0"></pre>
+    <form id="cli-form" autocomplete="off">
+      <span aria-hidden="true">&gt;</span>
+      <input id="cli-input" type="text" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Command input" disabled>
+      <button type="submit" id="cli-run">Run</button>
+    </form>
+  </div>
+  <div id="overlay" class="overlay" role="status" aria-live="polite">
+    <p id="status">Loading…</p>
+    <progress id="progress" max="100" hidden></progress>
+  </div>
+  <div id="error" class="overlay error" role="alert" hidden>
+    <p id="error-text"></p>
+    <button type="button" id="retry">Reload demo</button>
+  </div>
+  <div id="unsupported" class="overlay error" role="alert" hidden>
+    <p id="unsupported-text"></p>
+    <img id="fallback" alt="Screenshot of the demo" hidden>
+  </div>
+</div>
+<div id="toolbar" class="toolbar" role="toolbar" aria-label="Demo controls">
+  <button type="button" id="btn-pause" aria-pressed="false">Pause</button>
+  <button type="button" id="btn-fullscreen" hidden>Fullscreen</button>
+  <span id="actions" class="actions"></span>
+</div>
+<p id="hint" class="hint"></p>
+<noscript><p class="hint">JavaScript is required to run this demo.</p></noscript>
+<script src="host.js"></script>
+{{{ SCRIPT }}}
+</body>
+</html>

@@ -1,0 +1,66 @@
+{
+  "$schema": "../project.schema.json",
+  "name": "boids-flocking",
+  "title": "Boids flocking",
+  "shortDescription": "A real-time flocking simulation in C++17 and SDL2 with up to thousands of boids, compiled to WebAssembly.",
+  "description": "Each boid follows three local rules — separation, alignment and cohesion — and the emergent behaviour looks like a murmuration. The simulation core (flock.hpp) is dependency-free C++17 that uses a uniform spatial grid so neighbour search stays close to O(n); it is unit-tested natively. The SDL2 front-end batches every boid into a single SDL_RenderGeometry call. Pointer input (mouse, touch and pen) is forwarded from the page, so the same code path serves desktop and mobile.",
+  "repository": "https://github.com/0xakhii/Portfolio-ojamal/tree/main/projects/boids-flocking",
+  "technologies": [
+    "C++17",
+    "SDL2",
+    "WebAssembly",
+    "Emscripten",
+    "CMake"
+  ],
+  "build": {
+    "command": "./build-browser.sh",
+    "instructions": [
+      "Install emsdk 4.0.9: emsdk install 4.0.9 && emsdk activate 4.0.9 && source emsdk_env.sh",
+      "Install CMake >= 3.20 and Node >= 20",
+      "cd projects/boids-flocking && ./build-browser.sh --test",
+      "Output is written to projects/boids-flocking/public/ (the SDL2 port is fetched and cached by Emscripten on first build)"
+    ]
+  },
+  "controls": [
+    {
+      "input": "mouse",
+      "action": "Move the cursor to scare the flock; hold the left button to attract it"
+    },
+    {
+      "input": "touch",
+      "action": "Touch and hold to attract the flock"
+    },
+    {
+      "input": "keyboard",
+      "action": "R resets, + adds 250 boids, - removes 250 (focus the canvas first; Esc returns to the controls)"
+    },
+    {
+      "input": "ui",
+      "action": "Pause, Reset, More boids, Fewer boids and Fullscreen buttons below the canvas"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "screenshots/poster.svg",
+      "alt": "Hundreds of small colored triangles swirling in flock formations on a dark background"
+    }
+  ],
+  "license": "MIT",
+  "status": "stable",
+  "route": "/demos/boids-flocking",
+  "minBrowser": {
+    "chrome": 97,
+    "firefox": 102,
+    "safari": 16,
+    "requires": [
+      "WebAssembly",
+      "WebGL"
+    ]
+  },
+  "demo": {
+    "mode": "canvas",
+    "aspectRatio": "16/10",
+    "fallbackImage": "poster.svg"
+  },
+  "order": 10
+}

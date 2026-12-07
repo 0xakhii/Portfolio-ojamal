@@ -1,0 +1,48 @@
+{
+  "slug": "boids-flocking",
+  "buildType": "Release",
+  "emscripten": "4.0.9",
+  "builtAt": "2026-12-03T20:43:13.240Z",
+  "files": [
+    {
+      "name": "index.html",
+      "bytes": 2127,
+      "sha256": "50e1d5281555c814a13d2636e93aa35f039624dbefe1622e0645da10633f7598",
+      "gzip": 974,
+      "brotli": 766
+    },
+    {
+      "name": "host.css",
+      "bytes": 2991,
+      "sha256": "69b5ae8224cc0aa64e32ad2dadebb3678002bb5252232f1eef04f11aa2898c33",
+      "gzip": 1173,
+      "brotli": 951
+    },
+    {
+      "name": "host.js",
+      "bytes": 10680,
+      "sha256": "ddb7a9c29ae1d4b80c5ec18aa7c03ca52cf2a8fbcf866030738aaa020737abf5",
+      "gzip": 3449,
+      "brotli": 2942
+    },
+    {
+      "name": "boids-flocking.js",
+      "bytes": 176251,
+      "sha256": "4af6c3e54d87886d69a3d0b4c19ef171679f1c8c3acc7dd6f784955dda8bc0f7",
+      "gzip": 42066,
+      "brotli": 36621
+    },
+    {
+      "name": "boids-flocking.wasm",
+      "bytes": 630408,
+      "sha256": "c80e66660fb378f8d2b290ffdf221a72444b4998473e07a527fbee72f56c91dd",
+      "gzip": 184220,
+      "brotli": 146130
+    }
+  ],
+  "initialLoad": {
+    "bytes": 822457,
+    "gzip": 231882,
+    "brotli": 187410
+  }
+}

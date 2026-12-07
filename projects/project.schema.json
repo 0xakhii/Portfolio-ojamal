@@ -1,0 +1,217 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "project.schema.json",
+  "title": "Portfolio WebAssembly project",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "name",
+    "title",
+    "shortDescription",
+    "description",
+    "repository",
+    "technologies",
+    "build",
+    "controls",
+    "screenshots",
+    "license",
+    "status",
+    "route",
+    "minBrowser",
+    "demo"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 48,
+      "description": "Slug. Must equal the directory name."
+    },
+    "title": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9 ._+&:()/-]{0,59}$",
+      "description": "Plain text; is embedded in HTML by the build, so no quotes or angle brackets."
+    },
+    "shortDescription": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 200
+    },
+    "description": {
+      "type": "string",
+      "minLength": 40,
+      "maxLength": 2000
+    },
+    "repository": {
+      "type": "string",
+      "pattern": "^https://"
+    },
+    "technologies": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 40
+      }
+    },
+    "build": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "command",
+        "instructions"
+      ],
+      "properties": {
+        "command": {
+          "type": "string",
+          "minLength": 1
+        },
+        "instructions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "controls": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "input",
+          "action"
+        ],
+        "properties": {
+          "input": {
+            "enum": [
+              "mouse",
+              "touch",
+              "keyboard",
+              "gamepad",
+              "ui"
+            ]
+          },
+          "action": {
+            "type": "string",
+            "minLength": 3
+          }
+        }
+      }
+    },
+    "screenshots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "src",
+          "alt"
+        ],
+        "properties": {
+          "src": {
+            "type": "string",
+            "pattern": "^screenshots/[A-Za-z0-9._-]+\\.(png|jpg|jpeg|webp|avif|svg|gif)$"
+          },
+          "alt": {
+            "type": "string",
+            "minLength": 5
+          }
+        }
+      }
+    },
+    "video": {
+      "type": "string",
+      "pattern": "^screenshots/[A-Za-z0-9._-]+\\.(mp4|webm)$"
+    },
+    "license": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9.+-]+$",
+      "description": "SPDX identifier, e.g. MIT, Apache-2.0, GPL-3.0-only"
+    },
+    "status": {
+      "enum": [
+        "stable",
+        "beta",
+        "experimental",
+        "archived"
+      ]
+    },
+    "route": {
+      "type": "string",
+      "pattern": "^/demos/[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "minBrowser": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "requires"
+      ],
+      "properties": {
+        "chrome": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "firefox": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "safari": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "requires": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "WebAssembly",
+              "WebGL",
+              "WebGL2",
+              "WebAudio",
+              "Fullscreen",
+              "Gamepad"
+            ]
+          }
+        }
+      }
+    },
+    "demo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "aspectRatio"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "canvas",
+            "console"
+          ]
+        },
+        "aspectRatio": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]*/[1-9][0-9]*$"
+        },
+        "fallbackImage": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]+$"
+        }
+      }
+    },
+    "order": {
+      "type": "integer"
+    }
+  }
+}

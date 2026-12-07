@@ -1,0 +1,48 @@
+{
+  "slug": "expr-calc",
+  "buildType": "Release",
+  "emscripten": "4.0.9",
+  "builtAt": "2026-12-07T10:54:25.747Z",
+  "files": [
+    {
+      "name": "index.html",
+      "bytes": 2106,
+      "sha256": "c25dcd457f179d347cdde96e3e918ac8fce691a9e81aaaf842bff53440f07dcf",
+      "gzip": 954,
+      "brotli": 745
+    },
+    {
+      "name": "host.css",
+      "bytes": 2991,
+      "sha256": "69b5ae8224cc0aa64e32ad2dadebb3678002bb5252232f1eef04f11aa2898c33",
+      "gzip": 1171,
+      "brotli": 951
+    },
+    {
+      "name": "host.js",
+      "bytes": 10680,
+      "sha256": "ddb7a9c29ae1d4b80c5ec18aa7c03ca52cf2a8fbcf866030738aaa020737abf5",
+      "gzip": 3442,
+      "brotli": 2942
+    },
+    {
+      "name": "expr-calc.js",
+      "bytes": 17118,
+      "sha256": "41032df54da7f2be8197f35516e19b368bdb8c25247cd12520bc1a717980cbf1",
+      "gzip": 5478,
+      "brotli": 4991
+    },
+    {
+      "name": "expr-calc.wasm",
+      "bytes": 75127,
+      "sha256": "e762e453261dc5cd332c640dc9abc5fbb42df8556f53a9eba606a8aaedf5c62c",
+      "gzip": 40599,
+      "brotli": 35550
+    }
+  ],
+  "initialLoad": {
+    "bytes": 108022,
+    "gzip": 51644,
+    "brotli": 45179
+  }
+}
