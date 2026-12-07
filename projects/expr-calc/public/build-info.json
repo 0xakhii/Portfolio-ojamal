@@ -2,7 +2,7 @@
   "slug": "expr-calc",
   "buildType": "Release",
   "emscripten": "4.0.9",
-  "builtAt": "2026-12-07T10:54:25.747Z",
+  "builtAt": "2026-12-07T12:09:24.187Z",
   "files": [
     {
       "name": "index.html",
@@ -20,10 +20,10 @@
     },
     {
       "name": "host.js",
-      "bytes": 10680,
-      "sha256": "ddb7a9c29ae1d4b80c5ec18aa7c03ca52cf2a8fbcf866030738aaa020737abf5",
-      "gzip": 3442,
-      "brotli": 2942
+      "bytes": 10953,
+      "sha256": "2b008fcc9d1b6cb597c9ad5fa56892c74bca435d94504a1e23f99f523baaf2fe",
+      "gzip": 3490,
+      "brotli": 2984
     },
     {
       "name": "expr-calc.js",
@@ -41,8 +41,8 @@
     }
   ],
   "initialLoad": {
-    "bytes": 108022,
-    "gzip": 51644,
-    "brotli": 45179
+    "bytes": 108295,
+    "gzip": 51692,
+    "brotli": 45221
   }
 }

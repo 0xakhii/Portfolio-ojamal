@@ -1,0 +1,52 @@
+name: Demos & Portfolio CI
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+    branches: [main, dev]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install npm dependencies
+        run: npm ci
+
+      - name: Validate project manifests
+        run: npm run demos:validate
+
+      - name: Build and run native C++ unit tests
+        run: |
+          for dir in projects/*/; do
+            [ -f "${dir}CMakeLists.txt" ] || continue
+            echo "==> Native tests: $dir"
+            cmake -S "$dir" -B "${dir}build/native" -DCMAKE_BUILD_TYPE=Debug
+            cmake --build "${dir}build/native" -j
+            ctest --test-dir "${dir}build/native" --output-on-failure
+          done
+
+      - name: Run demo unit tests & typechecks
+        run: |
+          npm run test:demos
+          npm run typecheck:demos
+          npx tsc --noEmit
+          npm run lint
+
+      - name: Build production SPA
+        run: npm run build:prod
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium firefox
+
+      - name: Run Playwright e2e suite
+        run: npm run test:e2e

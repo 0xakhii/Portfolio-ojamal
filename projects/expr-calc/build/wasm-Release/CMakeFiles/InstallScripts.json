@@ -1,7 +1,0 @@
-{
-	"InstallScripts" : 
-	[
-		"/home/ojamal/Downloads/portfolio/projects/expr-calc/build/wasm-Release/cmake_install.cmake"
-	],
-	"Parallel" : false
-}

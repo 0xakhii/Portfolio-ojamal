@@ -1,3 +1,0 @@
-/home/ojamal/Downloads/portfolio/projects/expr-calc/build/wasm-Release/CMakeFiles/expr-calc.dir
-/home/ojamal/Downloads/portfolio/projects/expr-calc/build/wasm-Release/CMakeFiles/edit_cache.dir
-/home/ojamal/Downloads/portfolio/projects/expr-calc/build/wasm-Release/CMakeFiles/rebuild_cache.dir

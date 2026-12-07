@@ -1,0 +1,67 @@
+{
+  "$schema": "../project.schema.json",
+  "name": "push-swap",
+  "title": "push_swap Visualizer",
+  "shortDescription": "Real-time visualizer of Omar's 42 two-stack chunk sorting algorithm compiled to C++17, SDL2, and WebAssembly.",
+  "description": "Ports the two-stack instruction machine (sa, sb, ss, pa, pb, ra, rb, rr, rra, rrb, rrr) and range-chunk butterfly strategy from Omar's 42 push_swap project (ranges 4, 15, and 40 plus greedy max-pullback). Precomputes the exact minimal move sequence for shuffled inputs and animates both stacks side by side in SDL2.",
+  "repository": "https://github.com/0xakhii/42-cursus/tree/main/push_swap",
+  "technologies": [
+    "C++17",
+    "C",
+    "SDL2",
+    "WebAssembly",
+    "Emscripten",
+    "CMake"
+  ],
+  "build": {
+    "command": "./build-browser.sh",
+    "instructions": [
+      "Install emsdk 4.0.9: emsdk install 4.0.9 && emsdk activate 4.0.9 && source emsdk_env.sh",
+      "Install CMake >= 3.20 and Node >= 20",
+      "cd projects/push-swap && ./build-browser.sh --test",
+      "Output is written to projects/push-swap/public/"
+    ]
+  },
+  "controls": [
+    {
+      "input": "keyboard",
+      "action": "R shuffles 50 items; 1 shuffles 20; 2 shuffles 100; + / - adjusts speed; Space replays"
+    },
+    {
+      "input": "mouse",
+      "action": "Click on the canvas to trigger a new shuffle or replay"
+    },
+    {
+      "input": "touch",
+      "action": "Tap the canvas to reshuffle, or use the Shuffle and Speed buttons below"
+    },
+    {
+      "input": "ui",
+      "action": "Pause, Shuffle 50, Shuffle 100, Faster, Slower, Restart and Fullscreen buttons"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "screenshots/poster.svg",
+      "alt": "Side-by-side Stack A and Stack B bars shaded from charcoal to antique gold mid-partition with operation counters"
+    }
+  ],
+  "license": "MIT",
+  "status": "stable",
+  "route": "/demos/push-swap",
+  "minBrowser": {
+    "chrome": 97,
+    "firefox": 102,
+    "safari": 16,
+    "requires": [
+      "WebAssembly",
+      "WebGL"
+    ]
+  },
+  "demo": {
+    "mode": "canvas",
+    "aspectRatio": "16/10",
+    "fallbackImage": "poster.svg"
+  },
+  "order": 25
+}

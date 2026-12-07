@@ -162,18 +162,20 @@
 
   // ---- CLI mode ----------------------------------------------------------------------------------------
   if (mode === 'console') {
-    var form = $('cli-form'), input = $('cli-input'), history = [], hpos = 0;
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
+    var form = $('cli-form'), input = $('cli-input'), btnRun = $('cli-run'), history = [], hpos = 0;
+    function submitLine() {
       var line = input.value; if (!line.trim()) return;
       history.push(line); hpos = history.length; input.value = '';
       appendLog('> ' + line);
       if (line.trim() === 'clear') { logEl.textContent = ''; return; }
       try { appendLog(Module.ccall(cliExport, 'string', ['string'], [line])); }
       catch (err) { appendLog('! ' + (err && err.message ? err.message : err)); }
-    });
+    }
+    form.addEventListener('submit', function (e) { e.preventDefault(); submitLine(); });
+    if (btnRun) btnRun.addEventListener('click', function (e) { e.preventDefault(); submitLine(); input.focus({ preventScroll: true }); });
     input.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowUp' && hpos > 0) { input.value = history[--hpos]; e.preventDefault(); }
+      if (e.key === 'Enter') { e.preventDefault(); submitLine(); }
+      else if (e.key === 'ArrowUp' && hpos > 0) { input.value = history[--hpos]; e.preventDefault(); }
       else if (e.key === 'ArrowDown') { hpos = Math.min(hpos + 1, history.length); input.value = history[hpos] || ''; e.preventDefault(); }
     });
     $('hint').textContent = 'Type an expression and press Enter. ↑/↓ recalls history, "help" lists commands.';

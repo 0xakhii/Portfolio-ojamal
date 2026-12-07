@@ -1,3 +1,0 @@
-/home/ojamal/Downloads/portfolio/projects/boids-flocking/build/wasm-Release/CMakeFiles/boids-flocking.dir
-/home/ojamal/Downloads/portfolio/projects/boids-flocking/build/wasm-Release/CMakeFiles/edit_cache.dir
-/home/ojamal/Downloads/portfolio/projects/boids-flocking/build/wasm-Release/CMakeFiles/rebuild_cache.dir

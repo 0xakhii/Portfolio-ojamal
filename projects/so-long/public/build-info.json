@@ -1,0 +1,48 @@
+{
+  "slug": "so-long",
+  "buildType": "Release",
+  "emscripten": "4.0.9",
+  "builtAt": "2026-12-07T12:09:50.781Z",
+  "files": [
+    {
+      "name": "index.html",
+      "bytes": 2142,
+      "sha256": "278375a8ad00b55f47cb76c208726884588e61e2e2b2c3c1e8725ca1079b9809",
+      "gzip": 996,
+      "brotli": 787
+    },
+    {
+      "name": "host.css",
+      "bytes": 2991,
+      "sha256": "69b5ae8224cc0aa64e32ad2dadebb3678002bb5252232f1eef04f11aa2898c33",
+      "gzip": 1171,
+      "brotli": 951
+    },
+    {
+      "name": "host.js",
+      "bytes": 10953,
+      "sha256": "2b008fcc9d1b6cb597c9ad5fa56892c74bca435d94504a1e23f99f523baaf2fe",
+      "gzip": 3490,
+      "brotli": 2984
+    },
+    {
+      "name": "so-long.js",
+      "bytes": 177191,
+      "sha256": "00d4cc501f3cfbc70b3112a307e9bb199abf616ad43f5f7b9c0efec55271b02b",
+      "gzip": 42578,
+      "brotli": 36874
+    },
+    {
+      "name": "so-long.wasm",
+      "bytes": 731615,
+      "sha256": "330a1defa5c3322fc2d76c1b41299da0e7e9a9af42ada62bf92d82a3094ab088",
+      "gzip": 218260,
+      "brotli": 170827
+    }
+  ],
+  "initialLoad": {
+    "bytes": 924892,
+    "gzip": 266495,
+    "brotli": 212423
+  }
+}

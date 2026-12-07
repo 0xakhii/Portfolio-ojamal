@@ -1,4 +1,8 @@
 import { useEffect, useRef, useState, useCallback } from "react";
+import type {
+  HandLandmarker,
+  NormalizedLandmark,
+} from "@mediapipe/tasks-vision";
 
 type P = {
   x: number;
@@ -15,7 +19,7 @@ export function ParticleField() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const pipVideoRef = useRef<HTMLVideoElement>(null);
   const overlayRef = useRef<HTMLCanvasElement>(null);
-  const landmarksRef = useRef<any>(null);
+  const landmarksRef = useRef<NormalizedLandmark[] | null>(null);
   const [gestureEnabled, setGestureEnabled] = useState(false);
   const [cameraStatus, setCameraStatus] = useState<
     "idle" | "loading" | "ready" | "error"
@@ -53,7 +57,7 @@ export function ParticleField() {
         setGestureEnabled(false);
         setCameraStatus("error");
         setErrorMessage(
-          err instanceof Error ? err.message : "Camera unavailable"
+          err instanceof Error ? err.message : "Camera unavailable",
         );
       }
     } else {
@@ -61,9 +65,7 @@ export function ParticleField() {
       const video = videoRef.current;
       const pipVideo = pipVideoRef.current;
       if (video?.srcObject) {
-        (video.srcObject as MediaStream)
-          .getTracks()
-          .forEach((t) => t.stop());
+        (video.srcObject as MediaStream).getTracks().forEach((t) => t.stop());
         video.srcObject = null;
       }
       if (pipVideo?.srcObject) {
@@ -88,7 +90,7 @@ export function ParticleField() {
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
     let raf = 0;
     const reduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
+      "(prefers-reduced-motion: reduce)",
     ).matches;
     let particles: P[] = [];
     let time = 0;
@@ -107,7 +109,7 @@ export function ParticleField() {
     // ---------------------------------------------------------------------------
     // MediaPipe Hands (Tasks Vision API)
     // ---------------------------------------------------------------------------
-    let handLandmarker: any = null;
+    let handLandmarker: HandLandmarker | null = null;
     let lastDetectTime = 0;
     const DETECT_COOLDOWN = 16; // ~1 frame at 60fps (ms)
 
@@ -117,17 +119,20 @@ export function ParticleField() {
         const { HandLandmarker, FilesetResolver } = vision;
 
         const filesetResolver = await FilesetResolver.forVisionTasks(
-          "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@latest/wasm"
+          "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@latest/wasm",
         );
-        handLandmarker = await HandLandmarker.createFromOptions(filesetResolver, {
-          baseOptions: {
-            modelAssetPath:
-              "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task",
-            delegate: "GPU",
+        handLandmarker = await HandLandmarker.createFromOptions(
+          filesetResolver,
+          {
+            baseOptions: {
+              modelAssetPath:
+                "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task",
+              delegate: "GPU",
+            },
+            runningMode: "VIDEO",
+            numHands: 1,
           },
-          runningMode: "VIDEO",
-          numHands: 1,
-        });
+        );
         console.log("[ParticleField] MediaPipe HandLandmarker ready");
       } catch (err) {
         console.error("[ParticleField] MediaPipe init failed:", err);
@@ -188,10 +193,7 @@ export function ParticleField() {
             pinkyCurled &&
             thumbCurled;
           const allExtended =
-            indexExtended &&
-            middleExtended &&
-            !ringCurled &&
-            !pinkyCurled;
+            indexExtended && middleExtended && !ringCurled && !pinkyCurled;
 
           // Gesture priority: pinch > open hand > fist
           if (!isPinch) {
@@ -218,7 +220,8 @@ export function ParticleField() {
               const cy = gs.y;
               for (let k = 0; k < particles.length; k++) {
                 const p = particles[k];
-                const angle = Math.atan2(p.y - cy, p.x - cx) + (Math.random() - 0.5) * 0.7;
+                const angle =
+                  Math.atan2(p.y - cy, p.x - cx) + (Math.random() - 0.5) * 0.7;
                 const speed = 9 + Math.random() * 10;
                 p.vx = Math.cos(angle) * speed;
                 p.vy = Math.sin(angle) * speed;
@@ -295,7 +298,7 @@ export function ParticleField() {
         Math.min(w, h) * 0.2,
         w / 2,
         h / 2,
-        Math.max(w, h) * 0.85
+        Math.max(w, h) * 0.85,
       );
       grad.addColorStop(0, `rgba(${GOLD},0)`);
       grad.addColorStop(1, `rgba(${GOLD},0.07)`);
@@ -318,7 +321,7 @@ export function ParticleField() {
           0,
           mouse.x,
           mouse.y,
-          140
+          140,
         );
         mGrad.addColorStop(0, `rgba(${GOLD},0.12)`);
         mGrad.addColorStop(0.55, `rgba(${GOLD},0.04)`);
@@ -330,30 +333,52 @@ export function ParticleField() {
       }
 
       // draw hand landmarks on PiP overlay
-      if (gestureState.current.active && overlayRef.current && landmarksRef.current) {
+      if (
+        gestureState.current.active &&
+        overlayRef.current &&
+        landmarksRef.current
+      ) {
         const overlay = overlayRef.current;
         const rect = overlay.getBoundingClientRect();
         const width = rect.width;
         const height = rect.height;
-        if (overlay.width !== Math.floor(width) || overlay.height !== Math.floor(height)) {
+        if (
+          overlay.width !== Math.floor(width) ||
+          overlay.height !== Math.floor(height)
+        ) {
           overlay.width = Math.floor(width);
           overlay.height = Math.floor(height);
         }
-        const octx = overlay.getContext('2d');
+        const octx = overlay.getContext("2d");
         if (octx) {
           octx.clearRect(0, 0, overlay.width, overlay.height);
           const pts = landmarksRef.current;
           const connections = [
-            [0,1],[1,2],[2,3],[3,4],
-            [0,5],[5,6],[6,7],[7,8],
-            [5,9],[9,10],[10,11],[11,12],
-            [9,13],[13,14],[14,15],[15,16],
-            [13,17],[17,18],[18,19],[19,20],
-            [0,17]
+            [0, 1],
+            [1, 2],
+            [2, 3],
+            [3, 4],
+            [0, 5],
+            [5, 6],
+            [6, 7],
+            [7, 8],
+            [5, 9],
+            [9, 10],
+            [10, 11],
+            [11, 12],
+            [9, 13],
+            [13, 14],
+            [14, 15],
+            [15, 16],
+            [13, 17],
+            [17, 18],
+            [18, 19],
+            [19, 20],
+            [0, 17],
           ];
-          octx.strokeStyle = 'rgba(255, 245, 210, 0.7)';
+          octx.strokeStyle = "rgba(255, 245, 210, 0.7)";
           octx.lineWidth = 1.5;
-          octx.lineCap = 'round';
+          octx.lineCap = "round";
           for (const [i, j] of connections) {
             const a = pts[i];
             const b = pts[j];
@@ -363,10 +388,16 @@ export function ParticleField() {
             octx.lineTo(b.x * overlay.width, b.y * overlay.height);
             octx.stroke();
           }
-          octx.fillStyle = 'rgba(212, 175, 55, 0.9)';
+          octx.fillStyle = "rgba(212, 175, 55, 0.9)";
           for (const lm of pts) {
             octx.beginPath();
-            octx.arc(lm.x * overlay.width, lm.y * overlay.height, 2, 0, Math.PI * 2);
+            octx.arc(
+              lm.x * overlay.width,
+              lm.y * overlay.height,
+              2,
+              0,
+              Math.PI * 2,
+            );
             octx.fill();
           }
         }
@@ -514,9 +545,7 @@ export function ParticleField() {
         const video = videoRef.current;
         const pipVideo = pipVideoRef.current;
         if (video?.srcObject) {
-          (video.srcObject as MediaStream)
-            .getTracks()
-            .forEach((t) => t.stop());
+          (video.srcObject as MediaStream).getTracks().forEach((t) => t.stop());
           video.srcObject = null;
         }
         if (pipVideo?.srcObject) {

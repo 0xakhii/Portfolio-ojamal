@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DataScienceRouteImport } from './routes/data-science'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as DemosIndexRouteImport } from './routes/demos.index'
 import { Route as DemosSlugRouteImport } from './routes/demos.$slug'
@@ -17,6 +18,11 @@ import { Route as DemosSlugRouteImport } from './routes/demos.$slug'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DataScienceRoute = DataScienceRouteImport.update({
+  id: '/data-science',
+  path: '/data-science',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -37,12 +43,14 @@ const DemosSlugRoute = DemosSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/data-science': typeof DataScienceRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/demos/$slug': typeof DemosSlugRoute
   '/demos/': typeof DemosIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/data-science': typeof DataScienceRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/demos/$slug': typeof DemosSlugRoute
   '/demos': typeof DemosIndexRoute
@@ -50,20 +58,28 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/data-science': typeof DataScienceRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/demos/$slug': typeof DemosSlugRoute
   '/demos/': typeof DemosIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/sitemap.xml' | '/demos/$slug' | '/demos/'
+  fullPaths: '/' | '/data-science' | '/sitemap.xml' | '/demos/$slug' | '/demos/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/sitemap.xml' | '/demos/$slug' | '/demos'
-  id: '__root__' | '/' | '/sitemap.xml' | '/demos/$slug' | '/demos/'
+  to: '/' | '/data-science' | '/sitemap.xml' | '/demos/$slug' | '/demos'
+  id:
+    | '__root__'
+    | '/'
+    | '/data-science'
+    | '/sitemap.xml'
+    | '/demos/$slug'
+    | '/demos/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DataScienceRoute: typeof DataScienceRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   DemosSlugRoute: typeof DemosSlugRoute
   DemosIndexRoute: typeof DemosIndexRoute
@@ -76,6 +92,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/data-science': {
+      id: '/data-science'
+      path: '/data-science'
+      fullPath: '/data-science'
+      preLoaderRoute: typeof DataScienceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -104,6 +127,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DataScienceRoute: DataScienceRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   DemosSlugRoute: DemosSlugRoute,
   DemosIndexRoute: DemosIndexRoute,

@@ -10,7 +10,7 @@
     "preview": "vite preview",
     "lint": "eslint .",
     "format": "prettier --write .",
-      "demos:validate": "node scripts/validate-projects.mjs",
+    "demos:validate": "node scripts/validate-projects.mjs",
     "demos:build": "bash scripts/build-all.sh --test",
     "demos:sync": "node scripts/sync-demos.mjs",
     "demos:serve": "node scripts/serve-demos.mjs",
@@ -94,6 +94,6 @@
     "tsx": "^4.20.0",
     "jsdom": "^26.0.0",
     "@playwright/test": "^1.50.0",
-    "@types/node": "^22" 
+    "@types/node": "^22"
   }
 }
