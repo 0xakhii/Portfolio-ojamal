@@ -9,6 +9,7 @@ export function SiteNav() {
   const demoCount = catalog.length;
 
   const isDemos = pathname.startsWith("/demos");
+  const isLabs = pathname.startsWith("/labs");
   const isDataScience = pathname.startsWith("/data-science");
 
   const linkClass = (active: boolean) =>
@@ -31,7 +32,7 @@ export function SiteNav() {
             OMAR<span className="text-primary">.</span>JAMAL
           </Link>
 
-          <div className="hidden items-center gap-6 font-display text-[11px] uppercase tracking-[0.2em] md:flex">
+          <div className="hidden items-center gap-5 font-display text-[11px] uppercase tracking-[0.18em] md:flex">
             <Link to="/" hash="work" className={linkClass(false)}>
               Work
             </Link>
@@ -42,6 +43,15 @@ export function SiteNav() {
               <span>Wasm Demos</span>
               <span className="rounded-full border border-primary/40 bg-primary/10 px-1.5 py-0.5 text-[9px] leading-none text-primary">
                 {demoCount}
+              </span>
+            </Link>
+            <Link
+              to="/labs"
+              className={`inline-flex items-center gap-1.5 ${linkClass(isLabs)}`}
+            >
+              <span>Systems Labs</span>
+              <span className="rounded-full border border-primary/40 bg-primary/10 px-1.5 py-0.5 text-[9px] leading-none text-primary">
+                3
               </span>
             </Link>
             <Link to="/data-science" className={linkClass(isDataScience)}>
@@ -103,6 +113,16 @@ export function SiteNav() {
                 <span>Wasm Demos</span>
                 <span className="rounded-full border border-primary/40 bg-primary/10 px-2 py-0.5 text-[10px] text-primary">
                   {demoCount}
+                </span>
+              </Link>
+              <Link
+                to="/labs"
+                onClick={() => setOpen(false)}
+                className={`flex items-center justify-between py-1 ${linkClass(isLabs)}`}
+              >
+                <span>Systems Labs</span>
+                <span className="rounded-full border border-primary/40 bg-primary/10 px-2 py-0.5 text-[10px] text-primary">
+                  3
                 </span>
               </Link>
               <Link

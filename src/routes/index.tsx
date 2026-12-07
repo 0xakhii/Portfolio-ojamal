@@ -1,5 +1,11 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, Cpu, FlaskConical } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Cpu,
+  FlaskConical,
+  GitBranch,
+} from "lucide-react";
 import { ParticleField } from "@/components/ParticleField";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteNav } from "@/components/SiteNav";
@@ -152,7 +158,13 @@ interface SelectedWork {
   name: string;
   blurb: string;
   highlights: string[];
-  internalRoute?: "/demos" | "/data-science";
+  internalRoute?:
+    | "/demos"
+    | "/data-science"
+    | "/labs"
+    | "/labs/lgtm"
+    | "/labs/inception-of-context"
+    | "/labs/inception-of-things";
   internalLabel?: string;
   links: Array<{ label: string; href: string }>;
 }
@@ -170,6 +182,8 @@ const projects: SelectedWork[] = [
       "Ollama",
       "Verified Rollback",
     ],
+    internalRoute: "/labs/inception-of-context",
+    internalLabel: "Open RAG & Patch Lab",
     links: [
       {
         label: "GitHub",
@@ -184,6 +198,8 @@ const projects: SelectedWork[] = [
     blurb:
       "Observable multi-language WebAssembly playground (Go, Rust, C/C++, Python) compiled and executed in a resource-bounded wazero sandbox, pinned to IPFS, and correlated end-to-end across Tempo traces, Loki logs, and Prometheus metrics on kind.",
     highlights: ["Go + wazero", "OTel Traces", "Grafana Stack", "IPFS + kind"],
+    internalRoute: "/labs/lgtm",
+    internalLabel: "Open LGTM Telemetry Lab",
     links: [{ label: "GitHub", href: "https://github.com/0xakhii/LGTM" }],
   },
   {
@@ -193,6 +209,8 @@ const projects: SelectedWork[] = [
     blurb:
       "Reproducible cloud provisioning and GitOps clusters: AWS EC2 + Elastic IP + UFW + TLS automation with Terraform and Ansible Vault alongside multi-node K3s, K3d, and ArgoCD + self-hosted GitLab pipelines.",
     highlights: ["Terraform", "Ansible Vault", "K3s / K3d", "ArgoCD GitOps"],
+    internalRoute: "/labs/inception-of-things",
+    internalLabel: "Open K3s & GitOps Lab",
     links: [
       { label: "cloud-1", href: "https://github.com/0xakhii/cloud-1" },
       {
@@ -339,6 +357,12 @@ function Portfolio() {
               <ArrowRight className="size-3.5" />
             </Link>
             <Link
+              to="/labs"
+              className="inline-flex items-center gap-2 rounded-full border border-primary/45 bg-card/80 px-6 py-2.5 font-display text-xs font-semibold uppercase tracking-[0.16em] text-foreground transition-colors hover:border-primary hover:text-primary"
+            >
+              Systems &amp; Cloud Labs <ArrowRight className="size-3.5" />
+            </Link>
+            <Link
               to="/data-science"
               className="inline-flex items-center gap-2 rounded-full border border-primary/45 bg-card/80 px-6 py-2.5 font-display text-xs font-semibold uppercase tracking-[0.16em] text-foreground transition-colors hover:border-primary hover:text-primary"
             >
@@ -366,7 +390,7 @@ function Portfolio() {
           >
             / Interactive Labs
           </h2>
-          <div className="mt-6 grid gap-5 md:grid-cols-2">
+          <div className="mt-6 grid gap-5 md:grid-cols-3">
             <Link
               to="/demos"
               className="group flex flex-col justify-between rounded-2xl border border-border bg-card/85 p-6 shadow-[var(--shadow-tile)] transition-colors hover:border-primary/50"
@@ -389,6 +413,33 @@ function Portfolio() {
               </div>
               <span className="mt-5 inline-flex items-center gap-1.5 font-display text-xs uppercase tracking-[0.18em] text-primary">
                 Open Wasm Catalog{" "}
+                <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+              </span>
+            </Link>
+
+            <Link
+              to="/labs"
+              className="group flex flex-col justify-between rounded-2xl border border-border bg-card/85 p-6 shadow-[var(--shadow-tile)] transition-colors hover:border-primary/50"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2 font-display text-[10px] uppercase tracking-[0.2em] text-primary">
+                  <span className="inline-flex items-center gap-1.5">
+                    <GitBranch className="size-3.5" /> OTel · RAG · K3s GitOps
+                  </span>
+                  <span>3 Labs</span>
+                </div>
+                <h3 className="font-display mt-3 text-2xl font-semibold text-foreground transition-colors group-hover:text-primary">
+                  Systems &amp; Cloud Labs
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  Correlate Tempo spans, Loki logs, Prometheus exemplars, and
+                  IPFS CIDs; test local AST chunking, BM25 retrieval, and 6-rule
+                  atomic patch checks; and trigger Traefik &amp; ArgoCD drift
+                  self-healing.
+                </p>
+              </div>
+              <span className="mt-5 inline-flex items-center gap-1.5 font-display text-xs uppercase tracking-[0.18em] text-primary">
+                Explore Systems Labs{" "}
                 <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
               </span>
             </Link>

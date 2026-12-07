@@ -138,6 +138,75 @@ function DemosPage() {
             })}
           </ul>
         </section>
+
+        <section
+          aria-labelledby="more-labs-heading"
+          className="mx-auto mt-10 w-full max-w-5xl border-t border-border/50 px-4 pt-8 sm:px-8"
+        >
+          <p className="font-display text-[11px] font-bold uppercase tracking-[0.28em] text-primary">
+            / Cloud, AI &amp; Data Sandboxes
+          </p>
+          <h2
+            id="more-labs-heading"
+            className="font-display mt-2 text-xl font-semibold"
+          >
+            More Interactive Labs
+          </h2>
+          <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <li>
+              <Link
+                to="/labs/lgtm"
+                className="flex flex-col justify-between rounded-xl border border-border bg-card/75 p-4 text-xs transition-colors hover:border-primary/45"
+              >
+                <span className="font-display font-semibold text-foreground">
+                  LGTM Observability
+                </span>
+                <span className="mt-1 text-muted-foreground">
+                  OTel spans, Loki logs &amp; Prometheus exemplars
+                </span>
+              </Link>
+            </li>
+            <li>
+              <Link
+                to="/labs/inception-of-context"
+                className="flex flex-col justify-between rounded-xl border border-border bg-card/75 p-4 text-xs transition-colors hover:border-primary/45"
+              >
+                <span className="font-display font-semibold text-foreground">
+                  Inception-of-Context
+                </span>
+                <span className="mt-1 text-muted-foreground">
+                  AST chunking, BM25 RAG &amp; 6 sanity checks
+                </span>
+              </Link>
+            </li>
+            <li>
+              <Link
+                to="/labs/inception-of-things"
+                className="flex flex-col justify-between rounded-xl border border-border bg-card/75 p-4 text-xs transition-colors hover:border-primary/45"
+              >
+                <span className="font-display font-semibold text-foreground">
+                  Inception-of-Things
+                </span>
+                <span className="mt-1 text-muted-foreground">
+                  Traefik Host routing &amp; ArgoCD self-heal
+                </span>
+              </Link>
+            </li>
+            <li>
+              <Link
+                to="/data-science"
+                className="flex flex-col justify-between rounded-xl border border-border bg-card/75 p-4 text-xs transition-colors hover:border-primary/45"
+              >
+                <span className="font-display font-semibold text-foreground">
+                  Python Data Science
+                </span>
+                <span className="mt-1 text-muted-foreground">
+                  Gapminder plots, NumPy RGB filters &amp; DOD
+                </span>
+              </Link>
+            </li>
+          </ul>
+        </section>
       </main>
       <SiteFooter />
     </div>

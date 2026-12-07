@@ -14,6 +14,10 @@ import { Route as DataScienceRouteImport } from './routes/data-science'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as DemosIndexRouteImport } from './routes/demos.index'
 import { Route as DemosSlugRouteImport } from './routes/demos.$slug'
+import { Route as LabsIndexRouteImport } from './routes/labs.index'
+import { Route as LabsInceptionOfContextRouteImport } from './routes/labs.inception-of-context'
+import { Route as LabsInceptionOfThingsRouteImport } from './routes/labs.inception-of-things'
+import { Route as LabsLgtmRouteImport } from './routes/labs.lgtm'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -40,20 +44,48 @@ const DemosSlugRoute = DemosSlugRouteImport.update({
   path: '/demos/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LabsIndexRoute = LabsIndexRouteImport.update({
+  id: '/labs/',
+  path: '/labs/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LabsInceptionOfContextRoute = LabsInceptionOfContextRouteImport.update({
+  id: '/labs/inception-of-context',
+  path: '/labs/inception-of-context',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LabsInceptionOfThingsRoute = LabsInceptionOfThingsRouteImport.update({
+  id: '/labs/inception-of-things',
+  path: '/labs/inception-of-things',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LabsLgtmRoute = LabsLgtmRouteImport.update({
+  id: '/labs/lgtm',
+  path: '/labs/lgtm',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/data-science': typeof DataScienceRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/demos/$slug': typeof DemosSlugRoute
+  '/labs/inception-of-context': typeof LabsInceptionOfContextRoute
+  '/labs/inception-of-things': typeof LabsInceptionOfThingsRoute
+  '/labs/lgtm': typeof LabsLgtmRoute
   '/demos/': typeof DemosIndexRoute
+  '/labs/': typeof LabsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/data-science': typeof DataScienceRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/demos/$slug': typeof DemosSlugRoute
+  '/labs/inception-of-context': typeof LabsInceptionOfContextRoute
+  '/labs/inception-of-things': typeof LabsInceptionOfThingsRoute
+  '/labs/lgtm': typeof LabsLgtmRoute
   '/demos': typeof DemosIndexRoute
+  '/labs': typeof LabsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -61,20 +93,46 @@ export interface FileRoutesById {
   '/data-science': typeof DataScienceRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/demos/$slug': typeof DemosSlugRoute
+  '/labs/inception-of-context': typeof LabsInceptionOfContextRoute
+  '/labs/inception-of-things': typeof LabsInceptionOfThingsRoute
+  '/labs/lgtm': typeof LabsLgtmRoute
   '/demos/': typeof DemosIndexRoute
+  '/labs/': typeof LabsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/data-science' | '/sitemap.xml' | '/demos/$slug' | '/demos/'
+  fullPaths:
+    | '/'
+    | '/data-science'
+    | '/sitemap.xml'
+    | '/demos/$slug'
+    | '/labs/inception-of-context'
+    | '/labs/inception-of-things'
+    | '/labs/lgtm'
+    | '/demos/'
+    | '/labs/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/data-science' | '/sitemap.xml' | '/demos/$slug' | '/demos'
+  to:
+    | '/'
+    | '/data-science'
+    | '/sitemap.xml'
+    | '/demos/$slug'
+    | '/labs/inception-of-context'
+    | '/labs/inception-of-things'
+    | '/labs/lgtm'
+    | '/demos'
+    | '/labs'
   id:
     | '__root__'
     | '/'
     | '/data-science'
     | '/sitemap.xml'
     | '/demos/$slug'
+    | '/labs/inception-of-context'
+    | '/labs/inception-of-things'
+    | '/labs/lgtm'
     | '/demos/'
+    | '/labs/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -82,7 +140,11 @@ export interface RootRouteChildren {
   DataScienceRoute: typeof DataScienceRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   DemosSlugRoute: typeof DemosSlugRoute
+  LabsInceptionOfContextRoute: typeof LabsInceptionOfContextRoute
+  LabsInceptionOfThingsRoute: typeof LabsInceptionOfThingsRoute
+  LabsLgtmRoute: typeof LabsLgtmRoute
   DemosIndexRoute: typeof DemosIndexRoute
+  LabsIndexRoute: typeof LabsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -122,6 +184,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DemosSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/labs/': {
+      id: '/labs/'
+      path: '/labs'
+      fullPath: '/labs/'
+      preLoaderRoute: typeof LabsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/labs/inception-of-context': {
+      id: '/labs/inception-of-context'
+      path: '/labs/inception-of-context'
+      fullPath: '/labs/inception-of-context'
+      preLoaderRoute: typeof LabsInceptionOfContextRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/labs/inception-of-things': {
+      id: '/labs/inception-of-things'
+      path: '/labs/inception-of-things'
+      fullPath: '/labs/inception-of-things'
+      preLoaderRoute: typeof LabsInceptionOfThingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/labs/lgtm': {
+      id: '/labs/lgtm'
+      path: '/labs/lgtm'
+      fullPath: '/labs/lgtm'
+      preLoaderRoute: typeof LabsLgtmRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -130,7 +220,11 @@ const rootRouteChildren: RootRouteChildren = {
   DataScienceRoute: DataScienceRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   DemosSlugRoute: DemosSlugRoute,
+  LabsInceptionOfContextRoute: LabsInceptionOfContextRoute,
+  LabsInceptionOfThingsRoute: LabsInceptionOfThingsRoute,
+  LabsLgtmRoute: LabsLgtmRoute,
   DemosIndexRoute: DemosIndexRoute,
+  LabsIndexRoute: LabsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

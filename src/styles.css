@@ -83,6 +83,7 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-body);
+    scroll-padding-top: 5rem;
     -webkit-font-smoothing: antialiased;
   }
   ::selection {

@@ -262,3 +262,109 @@ test("a broken demo URL reports an error instead of hanging", async ({
     timeout: 50_000,
   });
 });
+
+test("lgtm-lab: runs code, shows correlated Tempo trace, Loki logs, and Prometheus metrics", async ({
+  page,
+}) => {
+  await page.goto("/labs");
+  await expect(
+    page.getByRole("heading", { level: 1, name: /Systems & cloud sandboxes/i }),
+  ).toBeVisible();
+
+  await page.goto("/labs/lgtm");
+  await expect(
+    page.getByRole("heading", { level: 1, name: /LGTM/ }),
+  ).toBeVisible();
+
+  await page.getByRole("button", { name: "Compile Error" }).click();
+  await page.getByRole("button", { name: /Run in Sandbox/i }).click();
+  await expect(
+    page.getByRole("alert").filter({ hasText: /Compilation Error/i }),
+  ).toBeVisible();
+  await expect(page.getByRole("button", { name: /Go to line/i })).toBeVisible();
+
+  await page.getByRole("button", { name: "Clean Run" }).click();
+  await page.getByRole("button", { name: /Run in Sandbox/i }).click();
+  await expect(
+    page.getByText(/http:\/\/ipfs\.lgtm\.local\/ipfs\/bafybei/),
+  ).toBeVisible();
+
+  await page.getByRole("tab", { name: /Tempo Traces/i }).click();
+  await expect(page.getByText("compile.wasm").first()).toBeVisible();
+  await page.getByRole("button", { name: /Logs for this trace/i }).click();
+  await expect(page.getByRole("tab", { name: /Loki Logs/i })).toHaveAttribute(
+    "aria-selected",
+    "true",
+  );
+  await expect(
+    page
+      .getByText(/uploaded artifact directory to local Kubo IPFS node/)
+      .first(),
+  ).toBeVisible();
+
+  await page.getByRole("tab", { name: /Prometheus Metrics/i }).click();
+  await expect(
+    page.getByText("100%").or(page.getByText("50%")).first(),
+  ).toBeVisible();
+});
+
+test("ioc-lab: inspects AST chunks, runs hybrid BM25 retrieval with anti-hallucination trap, and tests 6-check sanity gate", async ({
+  page,
+}) => {
+  await page.goto("/labs/inception-of-context");
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Inception-of-Context" }),
+  ).toBeVisible();
+  await expect(
+    page.getByText("method: NoteService.search").first(),
+  ).toBeVisible();
+
+  await page.getByRole("tab", { name: /Part 2/i }).click();
+  await expect(
+    page.getByRole("alert").filter({ hasText: /database\.py/i }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("alert").filter({ hasText: /delete_all_users/i }),
+  ).toBeVisible();
+
+  await page.getByRole("tab", { name: /Part 3/i }).click();
+  await page.getByRole("button", { name: /Refusal #4: Stub pass/i }).click();
+  await expect(page.getByText("HARD REFUSAL", { exact: true })).toBeVisible();
+
+  await page.getByRole("button", { name: /Clean: add whisper/i }).click();
+  await expect(page.getByText("GATE PASS", { exact: true })).toBeVisible();
+  await expect(
+    page.getByText(
+      /Validation green \(5\/5 tests OK\) — patch committed atomically\./,
+    ),
+  ).toBeVisible();
+});
+
+test("iot-lab: routes Traefik host headers and verifies ArgoCD selfHeal sync loop", async ({
+  page,
+}) => {
+  await page.goto("/labs/inception-of-things");
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Inception-of-Things" }),
+  ).toBeVisible();
+
+  await page.getByRole("button", { name: /kubectl cordon ojamalSW/i }).click();
+  await expect(
+    page.getByText("Ready,SchedulingDisabled").first(),
+  ).toBeVisible();
+
+  await page.getByRole("tab", { name: /Part 2 · Traefik Ingress/i }).click();
+  await page.getByRole("button", { name: /app2\.com/i }).click();
+  await expect(page.getByText("service: app-two-svc")).toBeVisible();
+  await page.getByRole("button", { name: /portfolio\.local/i }).click();
+  await expect(page.getByText("service: app-three-svc")).toBeVisible();
+
+  await page.getByRole("tab", { name: /Part 3 · K3d & ArgoCD/i }).click();
+  await page.getByRole("button", { name: /Inject Drift/i }).click();
+  await expect(page.getByText("OutOfSync", { exact: true })).toBeVisible();
+  await expect(page.getByText("Degraded", { exact: true })).toBeVisible();
+
+  await page.getByRole("button", { name: /Trigger ArgoCD Self-Heal/i }).click();
+  await expect(page.getByText("Synced", { exact: true })).toBeVisible();
+  await expect(page.getByText("Healthy", { exact: true })).toBeVisible();
+});

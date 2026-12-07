@@ -14,6 +14,9 @@ export function SiteFooter() {
           <Link to="/demos" className="transition-colors hover:text-primary">
             Wasm Demos
           </Link>
+          <Link to="/labs" className="transition-colors hover:text-primary">
+            Systems Labs
+          </Link>
           <Link
             to="/data-science"
             className="transition-colors hover:text-primary"
